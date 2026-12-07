@@ -15,7 +15,8 @@
   if (!v) { document.body.style.color = '#fff'; document.body.textContent = 'No video.'; return; }
   var f = document.createElement('iframe');
   f.src = 'https://www.youtube.com/embed/' + v + '?autoplay=' + (q.get('autoplay') === '0' ? 0 : 1) +
-    '&playsinline=1&rel=0&modestbranding=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
+    '&playsinline=1&rel=0&modestbranding=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin) +
+    (q.get('cc') ? '&cc_load_policy=1&cc_lang_pref=' + encodeURIComponent(q.get('cc').replace(/[^\w-]/g, '')) + '&hl=' + encodeURIComponent(q.get('cc').replace(/[^\w-]/g, '')) : '');
   f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
   f.referrerPolicy = 'strict-origin-when-cross-origin';
   f.allowFullscreen = true;
